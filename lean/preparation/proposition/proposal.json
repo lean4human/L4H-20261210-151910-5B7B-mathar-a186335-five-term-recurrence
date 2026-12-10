@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, define the central binomial transform $a(n)$ by\n$$\na(n)=\\sum_{\\substack{0\\le j\\le k\\le n\\\\0\\le n-k-j\\le k-j}}\n\\binom{k-j}{n-k-j}\\binom{k}{j}\\binom{2(n-k-j)}{n-k-j}.\n$$",
+      "id": "definition-sum",
+      "lean_fragment": "private def a186335Term (n : ℕ) : ℤ :=\n  ∑ p ∈ a186335Pairs n,\n    ((p.1 - p.2).choose (n - p.1 - p.2) : ℤ) * (p.1.choose p.2 : ℤ) *\n      ((2 * (n - p.1 - p.2)).choose (n - p.1 - p.2) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at index $0$. Both endpoints of the original summation ranges are included, and pairs outside the displayed support contribute zero.",
+      "id": "finite-support-and-offset",
+      "lean_fragment": "private def a186335Pairs (n : ℕ) : Finset (ℕ × ℕ) :=\n  ((range (n + 1)).product (range (n + 1))).filter (fun p =>\n    p.2 ≤ p.1 ∧ p.1 + p.2 ≤ n ∧ n - p.1 - p.2 ≤ p.1 - p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Mathar’s conjecture that for every integer $n\\ge 4$,\n$$\n\\begin{aligned}\nn\\,a(n)+(1-2n)a(n-1)+5(1-n)a(n-2)\\\\\n{}+3(2n-3)a(n-3)+5(n-2)a(n-4)&=0.\n\\end{aligned}\n$$",
+      "id": "five-term-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    (n : ℤ) * a186335Term n + (1 - 2 * (n : ℤ)) * a186335Term (n - 1) +\n      5 * (1 - (n : ℤ)) * a186335Term (n - 2) +\n      3 * (2 * (n : ℤ) - 3) * a186335Term (n - 3) +\n      5 * ((n : ℤ) - 2) * a186335Term (n - 4) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an identity in $\\mathbb Z$ for $n\\ge 4$, the range where all five indices are nonnegative.",
+      "id": "index-domain-and-integer-ring",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    (n : ℤ) * a186335Term n + (1 - 2 * (n : ℤ)) * a186335Term (n - 1) +\n      5 * (1 - (n : ℤ)) * a186335Term (n - 2) +\n      3 * (2 * (n : ℤ) - 3) * a186335Term (n - 3) +\n      5 * ((n : ℤ) - 2) * a186335Term (n - 4) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d64652bc1a158d32ce20feb8899a0b2bb074ea01",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the independently defined finite binomial sum and its full integer recurrence, with the legal support and inclusive onset made explicit.",
+      "credit": "Paul Barry authored OEIS A186335 on 18 February 2011. R. J. Mathar proposed its five-term conjecture on 13 February 2015. Trureturing supplied the complete fixed Lean proof.",
+      "motivation": "A polynomial-coefficient recurrence controls the central binomial transform at all indices from four onwards and determines later terms from the first four.",
+      "statement": "For each nonnegative integer $n$, define the central binomial transform $a(n)$ by\n$$\na(n)=\\sum_{\\substack{0\\le j\\le k\\le n\\\\0\\le n-k-j\\le k-j}}\n\\binom{k-j}{n-k-j}\\binom{k}{j}\\binom{2(n-k-j)}{n-k-j}.\n$$\nProve Mathar’s conjecture that for every integer $n\\ge 4$,\n$$\n\\begin{aligned}\nn\\,a(n)+(1-2n)a(n-1)+5(1-n)a(n-2)\\\\\n{}+3(2n-3)a(n-3)+5(n-2)a(n-4)&=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s five-term recurrence conjecture for OEIS A186335"
+    },
+    "zh": {
+      "contribution": "冻结命题完整地形式化由有限二项式和独立定义的数列及其整数递推，并明确规定有效求和范围与包含下标四的递推定义域。",
+      "credit": "Paul Barry 于 2011 年 2 月 18 日建立 OEIS A186335 条目，R. J. Mathar 于 2015 年 2 月 13 日提出五项递推猜想，Trureturing 给出了固定版本的完整 Lean 证明。",
+      "motivation": "多项式系数递推把独立定义的中心二项式系数变换与其全部后续项联系起来，从前四项确定其余各项。",
+      "statement": "对每个非负整数 $n$，定义中心二项式系数的变换 $a(n)$ 如下。\n$$\na(n)=\\sum_{\\substack{0\\le j\\le k\\le n\\\\0\\le n-k-j\\le k-j}}\n\\binom{k-j}{n-k-j}\\binom{k}{j}\\binom{2(n-k-j)}{n-k-j}.\n$$\n证明 Mathar 的猜想，即下列等式对每个整数 $n\\ge 4$ 成立。\n$$\n\\begin{aligned}\nn\\,a(n)+(1-2n)a(n-1)+5(1-n)a(n-2)\\\\\n{}+3(2n-3)a(n-3)+5(n-2)a(n-4)&=0.\n\\end{aligned}\n$$",
+      "title": "Mathar 关于 OEIS A186335 的五项递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151910-5B7B-mathar-a186335-five-term-recurrence",
+  "review_scope": {
+    "boundary_cases": "The finite sum includes both endpoints. At zero it gives a(0)=1. The recurrence starts inclusively at four, so the last shift is a(0). Negative sequence indices are unnecessary.",
+    "correspondence": {
+      "conclusion": "For every admissible n the signed integer sum of five consecutive terms with coefficients n, 1-2n, 5(1-n), 3(2n-3), 5(n-2) vanishes.",
+      "correspondence": "The finite pair filter matches the two support inequalities, each of the three factors matches the source, and the five shifted values and signed coefficients in wishpool_target_prop match the source exactly.",
+      "definitions": "Set m=n-k-j on the support 0≤j≤k≤n and 0≤m≤k-j. The displayed binomial product replaces A000984(m) by the corresponding central binomial coefficient and equals the Lean term.",
+      "hypotheses": "The offset is zero. With the convention of zero contribution outside legal support, the source sum is defined for all natural n. The sole recurrence guard is n≥4, making all indices admissible.",
+      "reviewer": "site-review-BREKos4sn9-glX8hQDYGVga1szIFro3iFcxK_CvHeyA",
+      "scope": "This is the entire recurring identity for A186335 on its index domain. The separately stated Hankel transform and asymptotic equivalent in the OEIS entry are independent assertions outside this target.",
+      "source_statement": "OEIS A186335, OFFSET and FORMULA lines 1–2, records the finite double sum and the five-term recurrence conjecture attributed to R. J. Mathar on 13 February 2015."
+    },
+    "dependencies": "Target.lean uses Mathlib finite sums, natural binomial coefficients and integer arithmetic. At the fixed upstream revision, legal, sourcePairs, a and claim have the same definitions, and result proves claim.",
+    "domains": "Sequence indices and finite-sum coordinates are natural numbers. The recurrence domain is precisely the natural indices at least four and the corresponding integers. The sequence values and coefficients lie in the integers.",
+    "nonvacuity": "The supported pairs include (n,0) for every natural n and the recurrence has every natural n≥4 in its domain. The sequence is defined independently of the recurrence and has no assumed recurrence equation.",
+    "preparer": "site-publication-d64652bc1a158d32ce20feb8899a0b2bb074ea01",
+    "reviewer": "site-review-BREKos4sn9-glX8hQDYGVga1szIFro3iFcxK_CvHeyA",
+    "source_sha256": "b53ffce24d410695317d65151bd34ec6186fb43beaa95f340ccdb0598a68c9e5",
+    "target_digest": "4dc8006feac5d31e8461c72e233737ddc64fe5828d5f418b00919ebb5f9ef77d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A186335, FORMULA, first line (defining sum) and second line (Mathar’s five-term conjecture, 13 February 2015). See OFFSET for the starting index.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry created the OEIS entry. R. J. Mathar proposed the recurrence on 13 February 2015. Trureturing’s fixed Lean theorem MatharA186335FiveTermRecurrence.result proves the full recurrence for the defining sum at every admissible index.",
+    "revision": "d64652bc1a158d32ce20feb8899a0b2bb074ea01",
+    "sha256": "b53ffce24d410695317d65151bd34ec6186fb43beaa95f340ccdb0598a68c9e5"
+  },
+  "source_digest": "b53ffce24d410695317d65151bd34ec6186fb43beaa95f340ccdb0598a68c9e5",
+  "sources": {
+    "README.md": {
+      "sha256": "b53ffce24d410695317d65151bd34ec6186fb43beaa95f340ccdb0598a68c9e5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nprivate def a186335Pairs (n : ℕ) : Finset (ℕ × ℕ) :=\n  ((range (n + 1)).product (range (n + 1))).filter (fun p =>\n    p.2 ≤ p.1 ∧ p.1 + p.2 ≤ n ∧ n - p.1 - p.2 ≤ p.1 - p.2)\n\nprivate def a186335Term (n : ℕ) : ℤ :=\n  ∑ p ∈ a186335Pairs n,\n    ((p.1 - p.2).choose (n - p.1 - p.2) : ℤ) * (p.1.choose p.2 : ℤ) *\n      ((2 * (n - p.1 - p.2)).choose (n - p.1 - p.2) : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    (n : ℤ) * a186335Term n + (1 - 2 * (n : ℤ)) * a186335Term (n - 1) +\n      5 * (1 - (n : ℤ)) * a186335Term (n - 2) +\n      3 * (2 * (n : ℤ) - 3) * a186335Term (n - 3) +\n      5 * ((n : ℤ) - 2) * a186335Term (n - 4) = 0\n",
+    "state": "preparing",
+    "target_digest": "4dc8006feac5d31e8461c72e233737ddc64fe5828d5f418b00919ebb5f9ef77d"
+  },
+  "target_id": "proposition"
+}
