@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the single supported pair is (0,0), giving three factors equal to one and a(0)=1, as recorded by the OEIS initial data.",
+      "clause": "definition-sum",
+      "conclusion": "The sum computes the independently defined integer sequence from the three binomial factors on exactly the displayed support. Each factor is cast to the integers before multiplication.",
+      "definitions": "The two coordinates of p represent k and j. With m = n-k-j, the three factors are choose(k-j,m), choose(k,j), and choose(2m,m), the last of which is OEIS A000984.",
+      "dependencies": "The finite product, filter, sum and natural binomial coefficients use Mathlib. The definition has no recurrence, generating-series or analytical premise.",
+      "hypotheses": "The filtered support ensures j ≤ k and k+j ≤ n, so the natural subtractions in the factors agree with integer subtraction and all binomial arguments have their intended meaning.",
+      "nonvacuity": "The supported pair (k,j)=(n,0) is present at every natural n and contributes one, so the definition is meaningful at every index.",
+      "quantifiers": "The source defines a(n) for each nonnegative integer n, and the total Lean function a186335Term accepts every natural n.",
+      "scope_and_credit": "The defining formula is the first FORMULA line of OEIS A186335, originally entered by Paul Barry. The theorem of Mathar concerns the recurrence of that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes both zero and n. At k+j=n the central index is zero, and at j=k the upper argument k-j is zero, so valid boundary pairs remain included.",
+      "clause": "finite-support-and-offset",
+      "conclusion": "The filter implements the qualified source support and avoids interpreting invalid negative integers via truncated natural subtraction. Supported pairs have weight exactly as defined in the source.",
+      "definitions": "The product of two range (n+1) finsets gives the inclusive square. The conjunction j ≤ k, k+j ≤ n and n-k-j ≤ k-j gives exactly the displayed two-line summation support.",
+      "dependencies": "The finite support is determined exclusively by the source binomial arguments and Finset range, product and filter. No auxiliary premise is imposed on the recurrence.",
+      "hypotheses": "The source leaves out-of-range binomial and negative-index conventions implicit. The archive explicitly restricts to legal nonnegative arguments and treats every excluded pair as zero.",
+      "nonvacuity": "For each n the pair (n,0) satisfies all three support inequalities, including the lower bound for the central index. At n=0 it is the only pair.",
+      "quantifiers": "For each natural n, both k and j range from zero through n before the filter is applied, with no exclusions at either endpoint of the original ranges.",
+      "scope_and_credit": "OEIS OFFSET is 0,3 at source.html line 184. The first value zero is the starting index. The legal-support interpretation is documented in the fixed archive at lines 35–43.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=4 the oldest term is a(0), and all five indices are within the source sequence. The table begins 1,1,4,7,21, so the first recurrence compares 84-49-60+15+10=0.",
+      "clause": "five-term-recurrence",
+      "conclusion": "The coefficients are respectively n, 1-2n, 5(1-n), 3(2n-3), and 5(n-2). The linear combination is asserted to equal zero, exactly as Mathar wrote it in OEIS line 243.",
+      "definitions": "The five terms use the same independently defined a186335Term at n, n-1, n-2, n-3 and n-4, with the recurrence coefficients taken in the integers.",
+      "dependencies": "The target imports Mathlib and defines the sequence explicitly. The separate fixed Trureturing theorem result supplies a proof only after the same target is registered.",
+      "hypotheses": "The single hypothesis 4 ≤ n is precisely the domain where the five original sequence indices exist. There is no added positivity, initial-value or convergence assumption.",
+      "nonvacuity": "The natural domain contains four and every greater natural. The claim is a genuine universal constraint on a separately defined finite sum, with no recurrence assumed beforehand.",
+      "quantifiers": "The requested identity holds for every integer n at least four. The Lean universal quantifier over natural n with 4 ≤ n is equivalent on this domain.",
+      "scope_and_credit": "Mathar posted the five-term identity as a conjecture on 13 February 2015. Trureturing subsequently provided a full positive proof of the same recurrence at the specified upstream revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=4, n-4 is zero. For every n above four the five indices are nonnegative. The onset is inclusive and contains every subsequent index.",
+      "clause": "index-domain-and-integer-ring",
+      "conclusion": "The proposition is an equality of signed integers. In particular the signs in 1-2n and 5(1-n) remain negative when appropriate, without natural-number truncation.",
+      "definitions": "All a186335Term values live in ℤ, and the coefficient n and its signed expressions are computed after casting n to ℤ. Natural subtraction occurs only in admissible indices.",
+      "dependencies": "The Lean expressions use natural subtraction for sequence indices and integer arithmetic for coefficients. The domain condition supplies all required index bounds directly.",
+      "hypotheses": "OEIS starts at index zero and provides no negative-index extension. The explicit onset n≥4 is the full domain on which its five-term formula can be read without negative indices.",
+      "nonvacuity": "The guard admits n=4 and infinitely many subsequent natural indices, while the sequence exists already at zero. Finite support places no restriction on which such n may be chosen.",
+      "quantifiers": "Every integer n≥4 identifies with a natural n≥4. The Lean guard is universal over this full domain, with no upper bound or alternative restriction.",
+      "scope_and_credit": "The archive at lines 28–43 records the onset and integer interpretation of Mathar’s conjecture. The fixed theorem claim at lines 46–48 has precisely that domain and ring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d87eb2e6c717d1b7316edf81f6f3c682899986726cfb83b2b4c38ee050e4cbaa",
+  "repository": "lean4human/L4H-20261210-151910-5B7B-mathar-a186335-five-term-recurrence",
+  "reviewer_operation": "site-review-BREKos4sn9-glX8hQDYGVga1szIFro3iFcxK_CvHeyA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent review compared the complete OEIS A186335 entry with the archived qualification, frozen README, frozen Lean target and both saved translations. The definition, inclusive support, zero offset, full domain and every recurrence coefficient and shift are accounted for by the four clauses. The recurrence is the only explicit conjecture in this entry. Its support and onset follow the documented nonnegative-index interpretation of the source omissions. The independent Hankel identity and asymptotic equivalent are recorded at the COMMENTS and FORMULA third-line coordinates for separate consideration. The fixed Trureturing theorem has exactly the same positive claim on the same sum.",
+  "source_digest": "b53ffce24d410695317d65151bd34ec6186fb43beaa95f340ccdb0598a68c9e5",
+  "target_id": "proposition"
+}

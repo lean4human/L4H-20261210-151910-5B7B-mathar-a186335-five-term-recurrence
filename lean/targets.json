@@ -24,6 +24,30 @@
           "value": "这条递推式从前四项确定其余各项，把由有限二项式和定义的变换与多项式系数递推联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite sum includes both endpoints. At zero it gives a(0)=1. The recurrence starts inclusively at four, so the last shift is a(0). Negative sequence indices are unnecessary.",
+        "correspondence": {
+          "conclusion": "For every admissible n the signed integer sum of five consecutive terms with coefficients n, 1-2n, 5(1-n), 3(2n-3), 5(n-2) vanishes.",
+          "correspondence": "The finite pair filter matches the two support inequalities, each of the three factors matches the source, and the five shifted values and signed coefficients in wishpool_target_prop match the source exactly.",
+          "definitions": "Set m=n-k-j on the support 0≤j≤k≤n and 0≤m≤k-j. The displayed binomial product replaces A000984(m) by the corresponding central binomial coefficient and equals the Lean term.",
+          "hypotheses": "The offset is zero. With the convention of zero contribution outside legal support, the source sum is defined for all natural n. The sole recurrence guard is n≥4, making all indices admissible.",
+          "reviewer": "site-review-BREKos4sn9-glX8hQDYGVga1szIFro3iFcxK_CvHeyA",
+          "scope": "This is the entire recurring identity for A186335 on its index domain. The separately stated Hankel transform and asymptotic equivalent in the OEIS entry are independent assertions outside this target.",
+          "source_statement": "OEIS A186335, OFFSET and FORMULA lines 1–2, records the finite double sum and the five-term recurrence conjecture attributed to R. J. Mathar on 13 February 2015."
+        },
+        "dependencies": "Target.lean uses Mathlib finite sums, natural binomial coefficients and integer arithmetic. At the fixed upstream revision, legal, sourcePairs, a and claim have the same definitions, and result proves claim.",
+        "domains": "Sequence indices and finite-sum coordinates are natural numbers. The recurrence domain is precisely the natural indices at least four and the corresponding integers. The sequence values and coefficients lie in the integers.",
+        "evidence": {
+          "audit_sha256": "4bd064f8d860a739768e091a8ca1cf1b89777ac3f90e6becd1dda7318ce9b17c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d87eb2e6c717d1b7316edf81f6f3c682899986726cfb83b2b4c38ee050e4cbaa"
+        },
+        "nonvacuity": "The supported pairs include (n,0) for every natural n and the recurrence has every natural n≥4 in its domain. The sequence is defined independently of the recurrence and has no assumed recurrence equation.",
+        "preparer": "site-publication-d64652bc1a158d32ce20feb8899a0b2bb074ea01",
+        "reviewer": "site-review-BREKos4sn9-glX8hQDYGVga1szIFro3iFcxK_CvHeyA",
+        "source_sha256": "b53ffce24d410695317d65151bd34ec6186fb43beaa95f340ccdb0598a68c9e5",
+        "target_digest": "4dc8006feac5d31e8461c72e233737ddc64fe5828d5f418b00919ebb5f9ef77d"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "d64652bc1a158d32ce20feb8899a0b2bb074ea01",
         "sha256": "b53ffce24d410695317d65151bd34ec6186fb43beaa95f340ccdb0598a68c9e5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4dc8006feac5d31e8461c72e233737ddc64fe5828d5f418b00919ebb5f9ef77d"
     }
   }
