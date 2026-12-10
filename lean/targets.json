@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151910-5B7B-mathar-a186335-five-term-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the central binomial transform $a(n)$ by\n$$\na(n)=\\sum_{\\substack{0\\le j\\le k\\le n\\\\0\\le n-k-j\\le k-j}}\n\\binom{k-j}{n-k-j}\\binom{k}{j}\\binom{2(n-k-j)}{n-k-j}.\n$$\nProve Mathar’s conjecture that for every integer $n\\ge 4$,\n$$\n\\begin{aligned}\nn\\,a(n)+(1-2n)a(n-1)+5(1-n)a(n-2)\\\\\n{}+3(2n-3)a(n-3)+5(n-2)a(n-4)&=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s five-term recurrence conjecture for OEIS A186335",
+          "value": "The recurrence determines every term from the first four and connects the independently defined binomial transform to a polynomial-coefficient recurrence."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义中心二项式系数的变换 $a(n)$ 如下。\n$$\na(n)=\\sum_{\\substack{0\\le j\\le k\\le n\\\\0\\le n-k-j\\le k-j}}\n\\binom{k-j}{n-k-j}\\binom{k}{j}\\binom{2(n-k-j)}{n-k-j}.\n$$\n证明 Mathar 的猜想，即下列等式对每个整数 $n\\ge 4$ 成立。\n$$\n\\begin{aligned}\nn\\,a(n)+(1-2n)a(n-1)+5(1-n)a(n-2)\\\\\n{}+3(2n-3)a(n-3)+5(n-2)a(n-4)&=0.\n\\end{aligned}\n$$",
+          "title": "Mathar 关于 OEIS A186335 的五项递推猜想",
+          "value": "这条递推式从前四项确定其余各项，把由有限二项式和定义的变换与多项式系数递推联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A186335, FORMULA, first line (defining sum) and second line (Mathar’s five-term conjecture, 13 February 2015). See OFFSET for the starting index.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry created the OEIS entry. R. J. Mathar proposed the recurrence on 13 February 2015. Trureturing’s fixed Lean theorem MatharA186335FiveTermRecurrence.result proves the full recurrence for the defining sum at every admissible index.",
+        "revision": "d64652bc1a158d32ce20feb8899a0b2bb074ea01",
+        "sha256": "b53ffce24d410695317d65151bd34ec6186fb43beaa95f340ccdb0598a68c9e5"
+      },
+      "state": "preparing",
+      "target_digest": "4dc8006feac5d31e8461c72e233737ddc64fe5828d5f418b00919ebb5f9ef77d"
+    }
+  }
 }
